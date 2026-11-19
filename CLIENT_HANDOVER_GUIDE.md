@@ -27,7 +27,7 @@ When you closed the terminal or command window, Windows automatically terminated
 ## 2. How to Run the Website Anytime
 
 ### Method A: One-Click Launcher (Easiest)
-In your project folder `C:\Users\LENOVO\.gemini\antigravity\scratch\ecommerce-platform\`:
+In your project root folder:
 1. Double-click **`START_WEBSITE.bat`**.
 2. It automatically checks and starts MySQL, starts the Laravel web server, and opens both the **Storefront** and **Admin Panel** in your default browser.
 3. To shut down when you are finished, simply double-click **`STOP_WEBSITE.bat`**.
@@ -40,7 +40,7 @@ If you prefer running commands manually:
    ```
 2. **In a second terminal, start the Laravel server**:
    ```powershell
-   cd C:\Users\LENOVO\.gemini\antigravity\scratch\ecommerce-platform
+   cd ecommerce-platform
    & "C:\xampp\php\php.exe" artisan serve --port=8000
    ```
 3. Open your browser to:

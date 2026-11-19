@@ -149,7 +149,7 @@ class AdminSettingsController extends Controller
         $dbName = config('database.connections.mysql.database');
         $tableKey = "Tables_in_{$dbName}";
 
-        $sql = "-- Antigravity Automated Database Backup\n-- Generated on: " . date('Y-m-d H:i:s') . "\n\n";
+        $sql = "-- ApexStore Automated Database Backup\n-- Generated on: " . date('Y-m-d H:i:s') . "\n\n";
 
         foreach ($tables as $t) {
             $tableName = $t->$tableKey;

@@ -25,7 +25,7 @@ A full-stack, enterprise-grade e-commerce platform and administrative back-offic
 
 1. **Navigate to Project Directory**:
    ```bash
-   cd C:\Users\LENOVO\.gemini\antigravity\scratch\ecommerce-platform
+   cd ecommerce-platform
    ```
 
 2. **Environment Configuration**:
