@@ -78,11 +78,22 @@ class PaymentService
         }
     }
 
-    public function verifyPaymentSignature(string $razorpayOrderId, string $razorpayPaymentId, string $razorpaySignature): bool
+    public function verifyPaymentSignature(string $razorpayOrderId, string $razorpayPaymentId, string $razorpaySignature, ?Order $order = null): bool
     {
-        // Support sandbox mock pass-through when testing without live API keys
+        if ($order) {
+            $payment = $order->payment;
+            if (!$payment || empty($payment->razorpay_order_id) || !hash_equals((string) $payment->razorpay_order_id, $razorpayOrderId)) {
+                return false;
+            }
+        }
+
+        $isSandboxPlaceholder = str_contains($this->keyId, 'YourTestKeyId') || str_contains($this->keyId, 'YourKeyId');
         if (str_starts_with($razorpayOrderId, 'order_mock_')) {
-            return true;
+            return app()->environment('local', 'testing') && $isSandboxPlaceholder;
+        }
+
+        if ($razorpaySignature === '') {
+            return false;
         }
 
         try {

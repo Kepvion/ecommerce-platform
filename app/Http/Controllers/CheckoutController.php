@@ -174,12 +174,23 @@ class CheckoutController extends Controller
             'razorpay_signature' => 'nullable|string',
         ]);
 
-        $order = Order::where('order_number', $request->input('order_number'))->firstOrFail();
+        $order = Order::where('user_id', Auth::id())
+            ->where('order_number', $request->input('order_number'))
+            ->with('payment')
+            ->firstOrFail();
+
+        if ($order->payment_status === 'paid') {
+            return response()->json([
+                'success' => true,
+                'redirect_url' => route('checkout.success', $order->order_number),
+            ]);
+        }
 
         $valid = $this->paymentService->verifyPaymentSignature(
             $request->input('razorpay_order_id'),
             $request->input('razorpay_payment_id'),
-            $request->input('razorpay_signature', '')
+            (string) $request->input('razorpay_signature', ''),
+            $order
         );
 
         if ($valid) {
@@ -205,7 +216,8 @@ class CheckoutController extends Controller
 
     public function success(string $orderNumber)
     {
-        $order = Order::where('order_number', $orderNumber)
+        $order = Order::where('user_id', Auth::id())
+            ->where('order_number', $orderNumber)
             ->with(['items.product.primaryImage', 'payment'])
             ->firstOrFail();
 

@@ -33,10 +33,14 @@ class ReviewController extends Controller
             [
                 'rating' => (int) $request->input('rating'),
                 'comment' => $request->input('comment'),
-                'is_approved' => true, // auto-approve verified buyers or set to pending for moderation
+                'is_approved' => $hasPurchased,
             ]
         );
 
-        return back()->with('success', 'Thank you! Your review has been submitted.');
+        $message = $hasPurchased
+            ? 'Thank you! Your verified review has been published.'
+            : 'Thank you! Your review has been submitted for moderation.';
+
+        return back()->with('success', $message);
     }
 }

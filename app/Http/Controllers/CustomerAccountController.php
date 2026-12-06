@@ -121,8 +121,9 @@ class CustomerAccountController extends Controller
     public function setDefaultAddress(int $id)
     {
         $user = Auth::user();
+        $address = $user->addresses()->findOrFail($id);
         $user->addresses()->update(['is_default' => false]);
-        $user->addresses()->where('id', $id)->update(['is_default' => true]);
+        $address->update(['is_default' => true]);
 
         return back()->with('success', 'Default address set.');
     }

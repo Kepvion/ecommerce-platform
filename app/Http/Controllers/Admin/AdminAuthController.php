@@ -35,9 +35,13 @@ class AdminAuthController extends Controller
                 return back()->with('error', 'Your administrative account has been disabled.');
             }
 
-            AuditLog::record('login', 'auth', $admin->id, ['ip' => $request->ip()]);
+            try {
+                AuditLog::record('login', 'auth', $admin->id, ['ip' => $request->ip()]);
+            } catch (\Throwable) {
+                // Keep login working if audit log storage is unavailable
+            }
 
-            return redirect()->route('admin.dashboard')->with('success', 'Welcome back, ' . $admin->name . '!');
+            return redirect()->intended(route('admin.dashboard'))->with('success', 'Welcome back, ' . $admin->name . '!');
         }
 
         return back()->withErrors(['email' => 'Invalid administrative credentials.'])->withInput($request->only('email'));
@@ -47,7 +51,11 @@ class AdminAuthController extends Controller
     {
         $admin = Auth::guard('admin')->user();
         if ($admin) {
-            AuditLog::record('logout', 'auth', $admin->id);
+            try {
+                AuditLog::record('logout', 'auth', $admin->id);
+            } catch (\Throwable) {
+                // Keep logout working if audit log storage is unavailable
+            }
         }
 
         Auth::guard('admin')->logout();
