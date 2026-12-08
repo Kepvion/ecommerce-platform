@@ -1,4 +1,6 @@
 *.log
+*.sql
+CLIENT_HANDOVER_GUIDE.md
 .DS_Store
 .env
 .env.backup

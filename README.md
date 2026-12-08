@@ -44,8 +44,8 @@ A full-stack, enterprise-grade e-commerce platform and administrative back-offic
    DB_USERNAME=root
    DB_PASSWORD=
 
-   RAZORPAY_KEY_ID=rzp_test_51K9vQ4mZ8Qwer
-   RAZORPAY_KEY_SECRET=9a8b7c6d5e4f3a2b1c0d9e8f
+   RAZORPAY_KEY_ID=rzp_test_your_key_id
+   RAZORPAY_KEY_SECRET=your_razorpay_test_secret
    ```
 
 3. **Database Migration & Seeding**:
